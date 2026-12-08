@@ -1,0 +1,3 @@
+import axios from 'axios';
+export const http=axios.create({baseURL:import.meta.env.VITE_API_BASE_URL || '/api',timeout:15000});
+export function errorMessage(error:unknown):string {if(axios.isAxiosError(error)){const data=error.response?.data as {message?:string;fieldErrors?:Record<string,string>}|undefined;return data?.message ? [data.message,...Object.entries(data.fieldErrors||{}).map(([k,v])=>`${k}: ${v}`)].join(' — ') : error.response?.status===404?'Record not found.':error.response?`Request failed (${error.response.status}).`:'Cannot reach the backend. Check the API URL, server and CORS configuration.'}return error instanceof Error?error.message:'Unexpected error.'}

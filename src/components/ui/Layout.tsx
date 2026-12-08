@@ -1,0 +1,2 @@
+import {NavLink,Outlet} from 'react-router-dom';
+export default function Layout(){return <><header><NavLink className="brand" to="/"><span className="logo">D</span> DriveDesk <small>CAR RENTAL</small></NavLink><nav>{[['/','Dashboard'],['/cars','Cars'],['/customers','Customers'],['/rentals','Rentals']].map(([url,label])=><NavLink end={url==='/'} key={url} to={url}>{label}</NavLink>)}</nav></header><main><Outlet/></main><footer>DriveDesk · Car rental management</footer></>}

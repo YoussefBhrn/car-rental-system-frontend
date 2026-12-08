@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+import {errorMessage} from '../../services/http';
+export function useLoad<T>(load:()=>Promise<T>,key:string){const [data,setData]=useState<T|null>(null);const [error,setError]=useState('');const [loading,setLoading]=useState(true);const [version,setVersion]=useState(0);useEffect(()=>{let active=true;setLoading(true);setError('');setData(null);load().then(value=>{if(active)setData(value)}).catch(e=>{if(active)setError(errorMessage(e))}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[key,version]);return {data,error,loading,reload:()=>setVersion(v=>v+1)}}
