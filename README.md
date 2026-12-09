@@ -46,3 +46,33 @@ Cars, customers and rentals use GET, POST, PUT and DELETE on their existing `/ap
 
 ## Verification status
 Source reviewed against supplied Java controllers, DTOs and service rules. Dependency installation in the authoring environment failed with npm registry DNS error (EAI_AGAIN); production build and live browser/API tests remain unverified. No deployment or GitHub repository was created. Run the checklist above before submitting.
+
+
+
+
+## SCREEN SHOTS
+- dashboard
+
+![alt text](image.png)
+
+
+- cars 
+![alt text](image-1.png)
+
+
+- customers
+![alt text](image-2.png)
+
+- retanls
+![alt text](image-3.png)
+
+- car details
+![alt text](image-4.png)
+
+- customer details
+
+
+- rental details
+
+
+- create rental
