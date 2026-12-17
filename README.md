@@ -1,78 +1,71 @@
-# DriveDesk — Car Rental System frontend
+# DriveDesk
 
-Milestone 3 for Java Web Programming. React 18, TypeScript, Vite, React Router, Axios and responsive CSS. The application manages cars, customers and rentals through the existing Spring Boot REST API. No frontend sample data is used.
+A web app for running a small car rental business: cars, customers and rentals in one place. This is the React frontend. It talks to a Spring Boot REST API.
 
-## Local setup
-1. Start the original Milestone 2 backend with JDK 17+ and Maven: `mvn spring-boot:run`.
-2. Install Node.js 22 and open a terminal in this frontend directory.
-3. Copy `.env.example` to `.env` (on macOS: `cp .env.example .env`).
-4. Run `npm install`, then `npm run dev`. Open the URL printed by Vite (normally http://localhost:5173).
-5. Run `npm run build` to type-check and create the production bundle.
+**[Open the app](https://car-rental-system-frontend-three.vercel.app)**. The first visit can take up to two minutes while the free server wakes up.
 
-## API configuration and deployment
-The supplied backend README specifies http://localhost:8080 and says it has not been deployed. Local frontend requests use `/api` via Vite's proxy. To use a deployed backend during development, set `BACKEND_PROXY_TARGET=https://YOUR-BACKEND-HOST` and leave `VITE_API_BASE_URL=/api`. For a production static build, set `VITE_API_BASE_URL=https://YOUR-BACKEND-HOST/api` before building; the deployed API must permit the frontend origin via CORS, or use a same-origin reverse proxy with `/api`. Configure the host to serve index.html for frontend routes; a Netlify-compatible `_redirects` file is included. Build command: `npm run build`; publish directory: `dist`.
+I built the frontend and the backend on my own for a Java Web Programming course.
 
-Backend deployment URL: pending actual deployment.
-Frontend deployment URL: pending actual deployment.
+![Dashboard with fleet totals and availability](screenshots/dashboard.png)
 
-## Structure
+## What it does
+
+- **Dashboard:** totals for cars, customers and rentals, plus a chart of which cars are free
+- **Cars and customers:** add, edit, search and delete, with each one's rental history
+- **Rentals:** book a free car for a customer, change the dates, and return it. The backend works out the price
+- **Clear errors:** for example, a car with rental history can't be deleted, and the app tells you why
+
+| Customers | Rentals |
+|---|---|
+| ![List of customers with search](image-2.png) | ![List of rentals with car, customer, dates and total](image-3.png) |
+
+## Built with
+
+- **Frontend:** React 18, TypeScript, Vite, React Router, Axios
+- **Backend:** Java 17, Spring Boot, Spring Data JPA, H2 database
+
+## Run it on your computer
+
+You need Node.js 22, JDK 17 or newer, and Maven.
+
+1. In the backend folder, start the API. It runs on http://localhost:8081.
+   ```bash
+   mvn spring-boot:run
+   ```
+2. In this folder, start the frontend, then open the address it prints (usually http://localhost:5173).
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+The database lives in memory, so it goes back to the sample data each time the backend restarts.
+
+## Put it online
+
+The frontend is on Vercel and the backend is on Render.
+
+`vercel.json` does two jobs:
+
+- It passes every `/api` request on to the backend, so the browser only ever talks to one site
+- It sends every other address to `index.html`, so that refreshing a page works
+
+To deploy your own copy, put your backend's address in `vercel.json`, then import this folder into Vercel. The build command is `npm run build` and the output folder is `dist`. Leave `VITE_API_BASE_URL` unset, or set it to `/api`.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "Waking up the server" | Wait up to two minutes. Free hosting puts the backend to sleep when nobody uses it |
+| "Record not found" on every page | Check the backend address in `vercel.json`, then redeploy |
+| "Cannot reach the backend" | Check that the backend is running |
+
+## Project structure
+
 ```
 src/
-  services/        Axios configuration and centralized API functions
-  utils/           LocalDate formatting
-  components/ui/   Layout, feedback, tables, forms, data-loading hook
-  modules/
-    car/           DTOs and car pages
-    customer/      DTOs and customer pages
-    rental/        DTOs and rental pages
-    dashboard/     Dashboard and live chart
-  routes/          React Router configuration
-  App.tsx
-  main.tsx
+  services/       Axios setup and API calls
+  components/ui/  Layout, tables, forms and messages
+  modules/        Cars, customers, rentals and dashboard pages
+  routes/         Page addresses
+  utils/          Date formatting
 ```
-
-## API integration
-Cars, customers and rentals use GET, POST, PUT and DELETE on their existing `/api` routes. Car details consume `/cars/{id}/rentals` (CarWithRentalsResponseDTO). Rental details consume `/rentals/{id}/details` (RentalWithDetailsResponseDTO). Customer details use `/customers/{id}`, `/customers/{id}/rentals` and `/customers/{id}/cars`. Returning a rental uses PATCH `/rentals/{id}/return`. Prices and availability changes are calculated by the backend. Active rentals must be returned before deletion; records with rental history may not be deletable. Backend errors are displayed rather than bypassed.
-
-## Demonstration and verification checklist
-- Open dashboard; compare totals and chart against backend records.
-- Create a car with a unique plate, and a customer with a unique license/email. View and edit each.
-- Create a rental using the new available car and customer, with today or a future start date and a later end date. Edit its dates while active.
-- Navigate rental → car/customer → rental history; confirm both aggregated endpoints in browser Network tools.
-- Return the rental, then delete it; delete the new car/customer if the backend permits.
-- Try cancelling a deletion, invalid dates, missing fields, a nonexistent ID, search/filter/reset and a stopped backend. Check mobile viewport.
-- Capture actual running dashboard, listing, details and form screenshots in `screenshots/` and embed them here before submission.
-- Create the team GitHub repository and commit actual contributions as work progresses. Push the project and include both deployed URLs. Do not fabricate commit history or screenshots.
-
-## Verification status
-Source reviewed against supplied Java controllers, DTOs and service rules. Dependency installation in the authoring environment failed with npm registry DNS error (EAI_AGAIN); production build and live browser/API tests remain unverified. No deployment or GitHub repository was created. Run the checklist above before submitting.
-
-
-
-
-## SCREEN SHOTS
-- dashboard
-
-![alt text](image.png)
-
-
-- cars 
-![alt text](image-1.png)
-
-
-- customers
-![alt text](image-2.png)
-
-- retanls
-![alt text](image-3.png)
-
-- car details
-![alt text](image-4.png)
-
-- customer details
-
-
-- rental details
-
-
-- create rental
